@@ -1,0 +1,35 @@
+/* Chart card (02 Analyse: 1076×439 at 340,327) */
+.chartcard { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.ch-tools { height: 44px; display: flex; align-items: center; gap: 4px; padding: 10px 12px 6px; }
+.ch-tools .seg { height: 28px; }
+.ch-tools .seg > button { height: 24px; padding: 0 10px; }
+.ch-btn { height: 28px; padding: 0 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-2); }
+.ch-btn:hover { background: var(--bg-subtle); color: var(--text); }
+.ch-legend { height: 20px; padding: 0 16px 4px; display: flex; align-items: center; gap: 14px; white-space: pre; }
+.ch-legend .lg { display: inline-flex; align-items: center; gap: 5px; }
+.ch-legend .lg i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.ch-canvas { position: relative; padding: 0 12px 8px 12px; }
+
+.chsvg { display: block; width: 100%; max-width: 1048px; height: auto; overflow: visible; cursor: crosshair; touch-action: none; } /* 1:1 at 1440; scales down on narrower windows instead of overflowing */
+.chsvg.dragging { cursor: ns-resize; }
+.chsvg .cax { font: 400 12px/16px var(--font); fill: var(--text-3); }
+.chsvg .cax.sess { fill: var(--text-2); }
+.chsvg .cmark { font: 500 10px/12px var(--font); letter-spacing: 0.1px; }
+.chsvg .cmark.t { fill: var(--text-3); }
+.chsvg .ctag-t { font: 500 10px/12px var(--font); letter-spacing: 0.1px; }
+.chsvg .caxis-t { font: 500 12px/16px var(--font); }
+.chsvg .caxis-t.b { font-weight: 600; }
+.chsvg .cdrag { font: 400 12px/16px var(--font); }
+.chsvg .cdrag.b { font-weight: 600; }
+.chsvg .hit { fill: transparent; cursor: ns-resize; }
+.chsvg .ctag.draggable { cursor: ns-resize; }
+.chsvg .ctag.draggable:hover rect:first-child { stroke-width: 1.5; }
+.ch-confirm { position: absolute; left: 520px; width: 320px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--sh-pop); z-index: 4; animation: pop-in 140ms var(--ease); }
+.ch-actions { height: 49px; display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--bg-subtle); border-top: 1px solid var(--line-soft); }
+/* only the grab areas and tags take the pointer; crosshair, lines, labels and zones never steal a drag */
+.chsvg line, .chsvg path, .chsvg text, .chsvg rect:not(.hit) { pointer-events: none; }
+.chsvg .hit, .chsvg .ctag.draggable, .chsvg .ctag.draggable rect { pointer-events: all; }
+/* TradingView-style tags: [label + ₹] [qty] [×]. The × is its own button (cancel the leg, exit the position, cancel the GTT). */
+.chsvg .ctag-t.b { font-weight: 600; }
+.chsvg .ctag-x, .chsvg .ctag-x rect { pointer-events: all; cursor: pointer; }
+.chsvg .ctag-x:hover rect:first-child { fill: var(--bg-subtle); }

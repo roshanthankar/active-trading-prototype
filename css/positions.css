@@ -1,0 +1,157 @@
+/* Positions — geometry from 05 Monitor / 06 Adjust / 07 Exit (main column 1076 at x=340).
+   Main: column, gap 32. Positions section: gap 16 (title 36 · summary 121 · table). */
+.main.pos { display: flex; flex-direction: column; gap: 32px; }
+.pos-sec { display: flex; flex-direction: column; gap: 16px; }
+/* whole-pixel text box (see <Fit>): glyphs start at its left edge like Figma's ta=L boxes */
+.main.pos .fit { display: inline-block; flex: none; white-space: nowrap; text-align: left; }
+/* secondary buttons: Figma lays the 1px stroke out, so the label sits 11px in */
+.main.pos .btn.s.pos-b2 { padding: 0 11px; }
+
+/* filter pills: Figma counts the 1px stroke in the auto-layout, so 13px from the edge to the label */
+.pos-filters { display: flex; align-items: center; gap: 8px; flex: none; }
+.pos-filters .pill { padding: 0 13px; }
+.pos-filters .pill.on .count { color: var(--text); }
+
+/* ---------- day summary ---------- */
+.pos-stats { display: flex; gap: 16px; padding: 16px; }
+.pos-stat { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pos-stat .lbl { font-size: 12px; line-height: 16px; color: var(--text-3); }
+.pos-stat .val { font-size: 18px; line-height: 24px; font-weight: 500; white-space: nowrap; position: relative; top: 1px; } /* Chrome sets 18/24 glyphs 1px above Figma */
+
+.pos-risk {
+  display: flex; align-items: center; gap: 20px; height: 45px; padding: 8px 16px;
+  background: var(--bg-subtle); border-top: 1px solid var(--line); border-radius: 0 0 7px 7px;
+  font-size: 14px; line-height: 20px; white-space: nowrap;
+}
+.pos-wc, .pos-loss { display: flex; align-items: center; }
+.pos-wc { gap: 6px; }
+.pos-loss { gap: 8px; }
+.pos-wc .warn { color: var(--text); }
+.pos-risk.bare { height: 37px; } /* no Exit All when nothing is open */
+.pos-stat .val.stale { color: var(--text-3); }
+.pos-loss .meter { position: relative; width: 56px; height: 4px; border-radius: 999px; background: var(--line-strong); overflow: hidden; }
+.pos-loss .meter i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--down); transition: width var(--t) var(--ease); }
+.pos-xa { position: relative; display: flex; }
+.pos-xa .btn.on { background: var(--bg-muted); }
+/* while open, the button sits above the click-catcher so a second click closes instead of reopening */
+.pos-xa.open { z-index: 82; }
+.pos-xa.open > .btn { position: relative; z-index: 80; }
+
+/* Exit All confirm (05c "Confirm · Exit All"): 340 wide, 6px under the button, right edges aligned */
+.pop.pos-xa-pop {
+  position: absolute; right: 0; top: calc(100% + 6px); width: 340px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+  border-radius: 8px; box-shadow: 0 8px 24px -4px rgba(16, 24, 40, 0.16); white-space: normal; text-align: left;
+}
+.xa-title { font-size: 14px; line-height: 20px; font-weight: 500; }
+.xa-lines { display: flex; flex-direction: column; gap: 6px; }
+.xa-line { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 16px; }
+.xa-div { display: block; height: 1px; background: var(--line-soft); }
+.xa-note { font-size: 12px; line-height: 16px; color: var(--text-3); }
+.xa-acts { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* ---------- table ---------- */
+.pos-head, .pos-line { display: flex; align-items: center; padding: 0 16px; }
+.pos-head { height: 36px; box-shadow: inset 0 -1px 0 var(--line-soft); }
+.pos-head > div { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-2); white-space: nowrap; }
+/* Figma widths at 1076 (they total 1044 in a 1042 box: the action cell overhangs the padding by 2px, hence its −2px margin).
+   The instrument column takes up any slack; it and the action column tighten on narrow screens. */
+.c-ins { flex: 1 1 268px; min-width: 168px; }
+.c-qty { width: 72px; flex: none; text-align: right; }
+.c-avg, .c-ltp { width: 100px; flex: none; text-align: right; }
+.c-pnl { width: 120px; flex: none; text-align: right; }
+.c-gap { width: 24px; flex: none; }
+.c-trk { width: 220px; flex: none; }
+.c-act { flex: 0 1 140px; min-width: 88px; margin-right: -2px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+
+.pos-row { border-bottom: 1px solid var(--line-soft); }
+.pos-row:last-child { border-bottom: 0; }
+.pos-line { height: 64px; font-size: 14px; line-height: 20px; }
+.pos-line .c-pnl { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.pos-line .pv { font-weight: 500; }
+.pos-line .pp { font-size: 12px; line-height: 16px; }
+.pos-line .ltpv { display: inline-block; }
+.pos-row.closed .c-qty, .pos-row.closed .c-avg, .pos-row.closed .c-ltp { color: var(--text-3); }
+.pos-row.closed .slogo { opacity: 0.6; }
+.pos-none { padding: 20px 16px; font-size: 14px; line-height: 20px; color: var(--text-2); }
+
+.pos-ins { display: flex; align-items: center; gap: 12px; max-width: 100%; text-align: left; border-radius: 6px; }
+.pos-id { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pos-name { display: flex; align-items: center; gap: 6px; }
+.pos-name .sym { font-size: 14px; line-height: 20px; font-weight: 500; }
+.pos-name .sym.dim { color: var(--text-2); }
+.pos-ins:hover .sym { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.pos-meta { font-size: 12px; line-height: 16px; color: var(--text-3); white-space: nowrap; }
+
+.pos-out { display: block; font-size: 12px; line-height: 16px; color: var(--text-3); white-space: nowrap; }
+.pos-out.up { color: var(--up); }
+.pos-out.down { color: var(--down); }
+
+.c-act .icon-btn.on { background: var(--bg-muted); color: var(--text); }
+
+/* SL → Target: labels 16 · gap 8 · track 10 */
+.pos-trk { display: flex; flex-direction: column; gap: 8px; }
+.pos-trk .tls { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 16px; }
+.tl { font-size: 12px; line-height: 16px; color: var(--text-2); white-space: nowrap; border-radius: 4px; }
+.tl:hover { color: var(--text); }
+.tl.add { color: var(--brand); font-weight: 500; }
+.tl.add:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.tl.nosl, .tl.nosl:hover { color: var(--down); }
+.trk { position: relative; width: 220px; height: 10px; }
+.trk i { position: absolute; display: block; }
+.trk .base { left: 0; top: 3px; width: 220px; height: 4px; border-radius: 2px; background: var(--bg-muted); }
+.trk .risk { left: 0; top: 3px; height: 4px; border-radius: 2px 0 0 2px; background: var(--down-bg); }
+.trk .reward { top: 3px; height: 4px; background: var(--up-bg); }
+.trk .lock { top: 3px; height: 4px; background: var(--up-tint); }
+.trk .prog { top: 3px; height: 4px; background: var(--up); transition: left 240ms var(--ease), width 240ms var(--ease); }
+.trk .prog.loss { background: var(--down); }
+.trk .entry { top: 0; width: 2px; height: 10px; border-radius: 1px; background: var(--text-3); }
+.trk .ltp { top: 0; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--text); transition: left 240ms var(--ease); }
+
+/* row nudge: 12px from the row's bottom, 16 from its sides; box 44 high */
+.pos-nudge { padding: 0 16px 12px; }
+.pos-nudge .nb { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 12px; border-radius: 8px; background: var(--brand-tint); }
+.pos-nudge .nb > .ic { color: var(--brand); }
+.nb-txt { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: var(--text-2); white-space: nowrap; overflow: hidden; }
+.nb-txt .nb-title { font-weight: 500; color: var(--text); }
+.nb-txt span { overflow: hidden; text-overflow: ellipsis; }
+.nb-acts { display: flex; align-items: center; gap: 4px; flex: none; }
+.pos-nudge.amber .nb { background: var(--amber-bg); }
+.pos-nudge.amber .nb > .ic { color: var(--amber-text); }
+
+/* ---------- page banners (05c / 05d): 36 high, 48 with buttons ---------- */
+.pos-banner { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; font-size: 12px; line-height: 16px; }
+.pos-banner > .ic { flex: none; }
+.pb-txt { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; color: var(--text-2); white-space: nowrap; overflow: hidden; }
+.pb-txt > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.pb-txt .pb-title { font-weight: 500; color: var(--text); }
+.pos-banner.danger { background: var(--down-bg); }
+.pos-banner.danger > .ic { color: var(--down); }
+.pos-banner.amber { background: var(--amber-bg); }
+.pos-banner.amber > .ic { color: var(--amber-text); }
+
+/* ---------- empty (inside the table, 176 high) ---------- */
+.pos-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 32px 0; text-align: center; }
+.pos-empty .pe-ic { color: var(--text-3); }
+.pos-empty .pe-t { font-size: 14px; line-height: 20px; font-weight: 500; }
+.pos-empty .pe-s { font-size: 12px; line-height: 16px; color: var(--text-2); }
+.pos-empty .kbd { padding: 0 6px; }
+
+/* ---------- today's activity ---------- */
+.act-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line-soft); }
+.act-row:last-child { border-bottom: 0; }
+.act-ic { width: 28px; height: 28px; flex: none; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: var(--bg-muted); color: var(--text-2); }
+.act-ic.up { background: var(--up-bg); color: var(--up-strong); }
+.act-ic.down { background: var(--down-bg); color: var(--down); }
+.act-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.act-t { font-size: 14px; line-height: 20px; font-weight: 500; }
+.act-s { font-size: 12px; line-height: 16px; color: var(--text-3); }
+.act-time { flex: none; font-size: 12px; line-height: 16px; color: var(--text-3); }
+
+/* ---------- page footer ---------- */
+.pos-foot { display: flex; flex-direction: column; gap: 12px; padding: 24px 0 8px; border-top: 1px solid var(--line-soft); }
+.pf-disc { font-size: 12px; line-height: 16px; color: var(--text-3); }
+.pf-row { display: flex; align-items: center; gap: 24px; }
+.pf-links { display: flex; gap: 16px; flex: 1 1 auto; }
+.pf-links button { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-2); }
+.pf-links button:hover { color: var(--text); }
+.pf-copy { font-size: 12px; line-height: 16px; color: var(--text-3); }

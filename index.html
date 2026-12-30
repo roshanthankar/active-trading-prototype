@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>HDFC Sky · Active Trading (design prototype)</title>
+  <script>if (/[?&](scene|selftest)=/.test(location.search)) document.documentElement.classList.add('frozen');</script>
+  <link rel="icon" href="assets/logos/hdfc-sky.png" />
+  <link rel="preload" href="assets/fonts/InterDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="assets/fonts/InterDisplay-Medium.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="assets/fonts/InterDisplay-SemiBold.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/shell.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/stock.css" />
+  <link rel="stylesheet" href="css/chart.css" />
+  <link rel="stylesheet" href="css/orderwindow.css" />
+  <link rel="stylesheet" href="css/positions.css" />
+  <script type="importmap">
+    { "imports": { "preact": "./vendor/preact.module.js", "preact/hooks": "./vendor/hooks.module.js", "htm": "./vendor/htm.module.js" } }
+  </script>
+</head>
+<body>
+  <div class="proto-note" aria-hidden="true">Concept prototype · simulated market data</div>
+  <div class="narrow-note" role="note">Built for laptop and desktop screens, 1280 px or wider. Open it on a computer for the full experience. <button type="button" onclick="this.parentNode.remove()">OK</button></div>
+  <div id="root"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

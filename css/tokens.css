@@ -1,0 +1,82 @@
+/* Design tokens, taken from the Figma file (Design system · Web).
+   Every value below appears in the hero frames; names follow their job. */
+
+@font-face { font-family: 'Inter Display'; src: url('../assets/fonts/InterDisplay-Regular.ttf') format('truetype'); font-weight: 400; font-display: block; }
+@font-face { font-family: 'Inter Display'; src: url('../assets/fonts/InterDisplay-Medium.ttf') format('truetype'); font-weight: 500; font-display: block; }
+@font-face { font-family: 'Inter Display'; src: url('../assets/fonts/InterDisplay-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: block; }
+@font-face { font-family: 'Inter Display'; src: url('../assets/fonts/InterDisplay-Bold.ttf') format('truetype'); font-weight: 700; font-display: block; }
+
+:root {
+  /* text */
+  --text: #353839;
+  --text-2: #5f6366;
+  --text-3: #686b6e;
+  --on-color: #ffffff;
+
+  /* surfaces + lines */
+  --bg: #ffffff;
+  --bg-subtle: #f7f7f7;
+  --bg-muted: #eff0f1;
+  --line-soft: #ebedf0;
+  --line: #e2e4e7;
+  --line-strong: #d3d6da;
+  --line-input: #85888b;
+
+  /* direction: green = up / buy / profit, red = down / sell / loss */
+  --up: #088650;
+  --up-strong: #007a55;
+  --up-candle: #009e74;
+  --up-tint: #cdf3e3;
+  --up-bg: #e9faf3;
+  --down: #de3421;
+  --down-strong: #c7361a;
+  --down-candle: #ed5533;
+  --down-tint: #ffdacf;
+  --down-bg: #ffebe6;
+
+  /* brand (HDFC blue) = primary actions, links, focus */
+  --brand: #2563eb;
+  --brand-2: #5a8cf2;
+  --brand-tint: #eef3fe;
+  --brand-tint-2: #d6e4ff;
+  --brand-line: #b9cefb;
+
+  /* amber = caution, pending */
+  --amber-text: #8f5f00;
+  --amber-bg: #fff7de;
+  --amber-bg-2: #fffcf1;
+  --amber-line: #ffe3a0;
+  --amber: #dda024;
+  --amber-dot: #f59e0b;
+  --amber-mid: #fac54a;
+
+  /* chart studies */
+  --vwap: #7c3aed;
+  --vwap-tint: #f3eefe;
+  --ema: #f59e0b;
+  --teal: #17b3c1;
+  --teal-bg: #cdf1f4;
+  --teal-text: #0b8796;
+
+  --scrim: rgba(18, 18, 18, 0.2);
+
+  /* elevation */
+  --sh-1: 0 1px 2px rgba(10, 18, 33, 0.06);
+  --sh-2: 0 1px 3px rgba(15, 23, 41, 0.18);
+  --sh-pop: 0 12px 32px -4px rgba(16, 24, 40, 0.16), 0 2px 6px rgba(16, 24, 40, 0.08);
+  --sh-toast: 0 12px 32px -6px rgba(10, 18, 33, 0.14), 0 2px 6px rgba(10, 18, 33, 0.06);
+  --sh-window: 0 12px 32px -4px rgba(15, 23, 41, 0.10), 0 2px 6px rgba(15, 23, 41, 0.06);
+
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r: 8px;
+  --r-lg: 12px;
+  --r-pill: 999px;
+
+  --font: 'Inter Display', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* motion */
+  --t-fast: 120ms;
+  --t: 180ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}

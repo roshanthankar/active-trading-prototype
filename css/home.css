@@ -1,0 +1,210 @@
+/* Home (01 Spot). Geometry from qa/spec/01-spot.txt: main 1076 at x 340, widgets 32 apart,
+   left column 660 + 16 + right column 400. Every class is prefixed h- or scoped to .home. */
+.home { display: flex; flex-direction: column; gap: 32px; }
+.hw { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.home .w-title h2 { white-space: nowrap; flex: 1 0 auto; }
+.home .w-title > .link, .home .w-title > .h-meta, .home .w-title > .h-chip { flex: none; }
+/* title-row filters scroll sideways instead of squeezing the title when the column is narrow (1280 px window) */
+.home .w-title > .pills { flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.home .w-title > .pills::-webkit-scrollbar { display: none; }
+.home .pills > .pill { flex: none; }
+
+/* Figma counts the 1px stroke of pills and outline buttons inside auto-layout, so they sit 1px wider each side. */
+.home .pill { padding: 0 13px; }
+.home .pill.on .count { color: var(--text); }
+.home .btn.s.btn-secondary { padding: 0 11px; }
+.home .link.pad { padding: 4px; }
+.home .link { white-space: nowrap; }
+
+/* hug-width text boxes are sized in JS to ceil(natural width), as Figma does */
+.home .hc { flex: none; white-space: nowrap; }
+/* Figma icons keep a 1.25px stroke at every size (14/16/18); the shared 20-unit icons would scale it */
+.home svg.ic *, .pop svg.ic * { vector-effect: non-scaling-stroke; stroke-width: 1.25px; }
+
+.h-card { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.h-click { cursor: pointer; transition: background-color var(--t-fast) var(--ease); }
+.h-click:focus-visible { outline-offset: -2px; }
+.home .mask { color: var(--text); letter-spacing: 1px; }
+.home .amber { color: var(--amber-text); }
+.h-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 32px 24px; text-align: center; }
+
+/* ---------- Your Portfolio ---------- */
+.h-pf-body { padding: 16px; }
+.h-pf-stats { display: flex; gap: 16px; }
+.h-stat { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.h-stat .l { font-size: 12px; line-height: 16px; color: var(--text-3); white-space: nowrap; }
+.h-stat .v { font-size: 16px; line-height: 22px; font-weight: 500; white-space: nowrap; }
+.h-eye { align-self: flex-end; flex: none; }
+
+.h-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 8px 16px; background: var(--bg-subtle); border-top: 1px solid var(--line); }
+.h-si { display: flex; align-items: center; gap: 6px; flex: none; white-space: nowrap; font-size: 14px; line-height: 20px; }
+.h-si .l { color: var(--text-2); }
+.h-si .v { font-weight: 500; }
+.h-loss { gap: 8px; padding: 4px 6px; margin: -4px -6px; border-radius: 6px; transition: background-color var(--t-fast) var(--ease); }
+.h-loss:hover { background: var(--bg-muted); }
+.h-loss:hover .h-meter { background: #c7cacf; }
+.h-meter { width: 56px; height: 4px; flex: none; border-radius: 999px; background: var(--line-strong); overflow: hidden; }
+.h-meter i { display: block; height: 100%; border-radius: 999px; background: var(--down); transition: width var(--t) var(--ease); }
+.h-sdiv { width: 1px; height: 16px; flex: none; background: var(--line); }
+.h-fund { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
+.h-amt { width: 130px; height: 28px; display: flex; align-items: center; gap: 4px; padding: 0 10px; border: 1px solid var(--line-input); border-radius: 6px; background: #fff; cursor: text; transition: border-color var(--t-fast), box-shadow var(--t-fast); }
+.h-amt:hover { border-color: var(--text-2); }
+.h-amt:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+.h-amt .cur { font-size: 14px; line-height: 20px; color: var(--text-2); }
+.h-amt input { flex: 1 1 auto; width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text); }
+
+/* ---------- Today's Alerts ---------- */
+.h-list { display: flex; flex-direction: column; }
+.h-al { display: flex; align-items: center; gap: 12px; height: 62px; padding: 12px 16px; background: #fff; }
+.h-al:hover { background: var(--bg-subtle); }
+.h-al.fresh { background: var(--amber-bg-2); }
+.h-al.fresh:hover { background: var(--amber-bg); }
+.h-al-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.h-al-text .t { font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-al-text .t b { font-weight: 600; }
+.h-al-text .s { font-size: 12px; line-height: 16px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-al-since { width: 104px; flex: none; display: flex; flex-direction: column; gap: 2px; text-align: right; font-size: 12px; line-height: 16px; white-space: nowrap; }
+.h-al-since .d { font-weight: 500; }
+.h-al-since .lv { color: var(--text-3); }
+.h-al-act { display: flex; gap: 8px; flex: none; }
+.h-al-time { flex: none; font-size: 12px; line-height: 16px; color: var(--text-3); }
+.h-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 12px 12px; }
+
+/* ---------- Market Pulse + tile grids ---------- */
+.h-meta { font-size: 12px; line-height: 16px; color: var(--text-3); white-space: nowrap; }
+.h-grid { display: flex; flex-direction: column; gap: 4px; padding: 12px; }
+.h-gr { display: flex; gap: 4px; }
+.h-gr.pulse { gap: 8px; }
+.h-pulse { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; }
+.h-pulse:hover { background: var(--bg-subtle); }
+.h-pulse .n { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-2); white-space: nowrap; }
+.h-pulse .vl { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.h-pulse .v { font-size: 14px; line-height: 20px; font-weight: 500; }
+.h-pulse .c { font-size: 12px; line-height: 16px; font-weight: 500; }
+
+.h-tile { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 8px; text-align: left; transition: background-color var(--t-fast) var(--ease); }
+.h-tile:hover, .h-lk:hover { background: var(--bg-subtle); }
+.h-tile .tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.h-tile .tl, .h-lk .tl { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text); white-space: nowrap; }
+.h-tile .ts { font-size: 12px; line-height: 16px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-links { display: flex; flex-direction: column; padding: 4px 12px; border-top: 1px solid var(--line); }
+.h-lk { display: flex; align-items: center; gap: 12px; height: 56px; padding: 8px; border-radius: 8px; text-align: left; transition: background-color var(--t-fast) var(--ease); }
+.h-lk .tag { flex: none; }
+.h-lk .ts { flex: 1 1 auto; min-width: 0; font-size: 14px; line-height: 20px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-lk > .ic { width: 16px; height: 16px; color: var(--text-2); transition: transform var(--t-fast) var(--ease); }
+.h-lk:hover > .ic { transform: translateX(2px); color: var(--text); }
+
+/* ---------- More for You ---------- */
+.h-promo { display: flex; align-items: flex-start; gap: 16px; padding: 16px; }
+.h-promo .tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.h-promo .tl { font-size: 14px; line-height: 20px; font-weight: 500; }
+.h-promo .ds { font-size: 12px; line-height: 16px; color: var(--text-2); }
+.h-promo .ac { display: flex; padding-top: 8px; }
+
+.pop.h-keys { width: 288px; padding: 8px; }
+.h-keys-head { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 0 0 8px; margin-bottom: 4px; }
+.h-keys-row { display: flex; align-items: center; gap: 12px; height: 32px; padding: 0 8px; border-radius: 6px; color: var(--text); }
+.h-keys-row:hover { background: var(--bg-subtle); }
+
+/* ---------- Open Positions ---------- */
+.h-pos { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+.h-pos + .h-pos { border-top: 1px solid var(--line-soft); }
+.h-pos:hover { background: var(--bg-subtle); }
+.h-pos:hover .h-sl { background: var(--bg-muted); }
+.h-pos-top { display: flex; align-items: center; gap: 12px; height: 28px; }
+.h-pos-name { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; }
+.h-pos-name .sym { font-size: 14px; line-height: 20px; font-weight: 600; }
+.h-pos-pnl { font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+.h-pos-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; line-height: 16px; white-space: nowrap; }
+.h-pos-meta .m { color: var(--text-3); }
+.h-pos-meta .p { font-weight: 500; }
+.h-sl { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 38px; padding: 8px 10px; border-radius: 8px; background: var(--bg-subtle); transition: background-color var(--t-fast) var(--ease); }
+.h-sl .tx { font-size: 12px; line-height: 16px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Market Movers ---------- */
+.h-chip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px 0 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-2); white-space: nowrap; transition: background-color var(--t-fast), color var(--t-fast); }
+.h-chip:hover, .h-chip.on { background: var(--bg-subtle); color: var(--text); }
+.h-chip .ic { width: 14px; height: 14px; transition: transform var(--t-fast) var(--ease); }
+.home .h-chip svg.ic * { stroke-width: 1px; } /* the picker's chevron is a scaled 16 px icon in Figma */
+.h-chip.on .ic { transform: rotate(180deg); }
+.h-mv-tabs { display: flex; padding: 12px 16px 4px; }
+.h-mv-list { display: flex; flex-direction: column; padding: 4px 0; }
+.h-mv { display: flex; align-items: center; gap: 12px; height: 58px; padding: 10px 16px; }
+.h-mv:hover { background: var(--bg-subtle); }
+.h-mv .nm { flex: 1 1 auto; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-mv .pr { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none; white-space: nowrap; }
+.h-mv .pr .p { font-size: 14px; line-height: 20px; font-weight: 500; }
+.h-mv .pr .c { font-size: 12px; line-height: 16px; font-weight: 500; }
+.h-mv-foot { display: flex; justify-content: center; padding: 8px 16px 16px; }
+.h-mv-foot button { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--brand); }
+.h-mv-foot button:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Sectors Today ---------- */
+.h-sec { display: flex; flex-direction: column; gap: 4px; padding: 12px; }
+.h-sec-row { display: flex; gap: 4px; }
+.h-sc { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 4px; background: var(--bg-subtle); text-align: left; transition: background-color var(--t-fast) var(--ease); }
+.h-sc:hover { background: var(--bg-muted); }
+.h-sc.tint-up { background: var(--up-bg); }
+.h-sc.tint-up:hover { background: #daf5e9; }
+.h-sc.tint-down { background: var(--down-bg); }
+.h-sc.tint-down:hover { background: #ffe0d8; }
+.h-sc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 20px; }
+.h-sc-top .n { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text); white-space: nowrap; }
+.h-sc-top .c { font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; }
+.h-sc-top .c.up { color: var(--up-strong); }
+.h-sc-top .c.down { color: var(--down-strong); }
+.h-sc-lead { display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; white-space: nowrap; }
+.h-sc-lead .s { color: var(--text-3); }
+.h-sc-lead .c { font-weight: 500; }
+.h-br { display: flex; gap: 2px; height: 3px; }
+.h-br i { display: block; min-width: 0; border-radius: 999px; opacity: 0.55; }
+.h-br .a { background: var(--up); }
+.h-br .d { background: var(--down); }
+
+/* ---------- Latest News ---------- */
+.h-nw-list { display: flex; flex-direction: column; padding: 8px; }
+.h-nw { display: flex; align-items: flex-start; gap: 12px; height: 60px; padding: 10px 8px; border-radius: 8px; }
+.h-nw:hover { background: var(--bg-subtle); }
+.h-nw .tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.h-nw .hd { font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-nw .mt { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; white-space: nowrap; }
+.h-nw .mt .s { font-weight: 500; color: var(--text-2); }
+.h-nw .mt .c { font-weight: 500; }
+.h-nw .mt .a { color: var(--text-3); }
+.slogo.h-src { color: var(--text-2); background: var(--bg-subtle); }
+
+/* ---------- Corporate Actions ---------- */
+.h-ca-list { display: flex; flex-direction: column; padding: 8px; }
+.h-ca { display: flex; align-items: center; gap: 12px; height: 56px; padding: 8px; border-radius: 8px; }
+.h-ca:hover { background: var(--bg-subtle); }
+.h-date { width: 40px; height: 40px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 8px; background: var(--bg-subtle); transition: background-color var(--t-fast) var(--ease); }
+.h-ca:hover .h-date { background: var(--bg-muted); }
+.h-date .d { font-size: 14px; line-height: 20px; font-weight: 600; }
+.h-date .m { font-size: 10px; line-height: 12px; font-weight: 500; letter-spacing: 0.1px; color: var(--text-2); }
+.h-ca .nm { flex: 1 1 auto; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-ca .ev { flex: none; font-size: 12px; line-height: 16px; color: var(--text-2); white-space: nowrap; }
+
+/* ---------- columns + footer ---------- */
+.h-cols { display: flex; align-items: flex-start; gap: 16px; }
+.h-col-l { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+.h-col-r { width: 400px; flex: none; display: flex; flex-direction: column; gap: 32px; }
+.h-footer { display: flex; flex-direction: column; gap: 12px; padding: 24px 0 8px; border-top: 1px solid var(--line-soft); }
+.h-footer .dis { font-size: 12px; line-height: 16px; color: var(--text-3); }
+.h-footer .lr { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.h-footer .lk { display: flex; gap: 16px; }
+.h-footer .lk button { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-2); white-space: nowrap; }
+.h-footer .lk button:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.h-footer .cr { font-size: 12px; line-height: 16px; color: var(--text-3); white-space: nowrap; }
+
+/* ---------- popovers opened from Home (markup in js/app.js) ---------- */
+.pop.rules { width: 320px; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.pop .rl { display: flex; flex-direction: column; gap: 6px; }
+.pop .rin { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 1px solid var(--line-input); border-radius: 8px; background: #fff; cursor: text; transition: border-color var(--t-fast), box-shadow var(--t-fast); }
+.pop .rin:hover { border-color: var(--text-2); }
+.pop .rin:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+.pop .rin input { flex: 1 1 auto; width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text); }
+.pop .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.pop .opt { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 4px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-2); transition: background-color var(--t-fast), color var(--t-fast), box-shadow var(--t-fast); }
+.pop .opt:hover { background: var(--bg-subtle); color: var(--text); }
+.pop .opt.on { background: var(--brand-tint); box-shadow: inset 0 0 0 1px var(--brand-line); color: var(--brand); }
+.pop.alertpop { inset: 0; margin: auto; width: 360px; height: fit-content; padding: 16px; display: flex; flex-direction: column; gap: 16px; }

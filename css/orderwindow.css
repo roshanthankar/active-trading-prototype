@@ -1,0 +1,106 @@
+/* Order window — 480 wide, from 03 Plan (Order window instance at 340,141). */
+.ow { position: fixed; z-index: 55; width: 480px; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--sh-window), 0 12px 32px -4px rgba(16,24,40,0.10); animation: ow-in 160ms var(--ease); }
+@keyframes ow-in { from { opacity: 0; transform: translateY(-6px) scale(0.985); } to { opacity: 1; transform: none; } }
+.ow.dragging { box-shadow: 0 24px 48px -8px rgba(16,24,40,0.22), 0 4px 10px rgba(16,24,40,0.08); cursor: grabbing; user-select: none; }
+.ow.locked .ow-body, .ow.locked .ow-opts { opacity: 0.55; pointer-events: none; }
+.ow-guide { position: fixed; top: 104px; bottom: 0; width: 0; border-left: 1px dashed var(--brand); z-index: 54; pointer-events: none; }
+
+.ow-head { padding: 14px 14px 14px 20px; border-bottom: 1px solid var(--line-soft); display: flex; flex-direction: column; gap: 8px; cursor: grab; }
+.ow.dragging .ow-head { cursor: grabbing; }
+.ow-title { display: flex; align-items: center; justify-content: space-between; height: 28px; }
+.ow-title > .row:first-child { padding-top: 3px; align-items: baseline; }
+.ow-title .md.fs16 { line-height: 22px; }
+.sideswitch { display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: var(--bg-subtle); }
+.sideswitch button { width: 28px; height: 24px; border-radius: 6px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-2); transition: background-color var(--t-fast), color var(--t-fast); }
+.sideswitch button:hover { color: var(--text); }
+.sideswitch button.on { color: #fff; font-weight: 600; }
+.sideswitch button.on.buy { background: var(--up); }
+.sideswitch button.on.sell { background: var(--down); }
+.ow-ex { display: flex; align-items: center; justify-content: space-between; height: 20px; }
+.radio-row { display: inline-flex; align-items: center; gap: 6px; height: 20px; }
+.radio-row .fs14 { margin-left: 2px; }
+.radio { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-input); display: inline-flex; align-items: center; justify-content: center; background: #fff; margin-right: 2px; }
+.radio.on { box-shadow: inset 0 0 0 1.5px var(--brand); }
+.radio.on i { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+
+.ow-notice { display: flex; align-items: flex-start; gap: 8px; padding: 10px 20px; font-size: 12px; line-height: 16px; color: var(--text); }
+.ow-notice .ic { margin-top: 1px; color: var(--amber-text); }
+.ow-notice.amber { background: var(--amber-bg); }
+.ow-notice.red { background: var(--down-bg); }
+.ow-notice.red .ic { color: var(--down); }
+.ow-notice.blue { background: var(--brand-tint); }
+.ow-notice.blue .ic { color: var(--brand); }
+.ow-notice button { white-space: nowrap; }
+.ow-notice button:hover { text-decoration: underline; }
+
+.ow-opts { position: relative; display: flex; align-items: center; gap: 8px; height: 52px; padding: 16px 20px 0; }
+.ow-opts .tool + .tool { margin-left: -6px; }
+.ow-opts .seg > button { height: 24px; }
+.icon-btn.tool { color: var(--text-2); }
+.icon-btn.tool.on { background: var(--bg-subtle); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); }
+.ow-more { position: absolute; right: 20px; top: 56px; z-index: 3; width: 248px; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--sh-pop); animation: pop-in 140ms var(--ease); }
+.ow-more .pick { width: 100%; height: 32px; padding: 0 8px; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; line-height: 16px; }
+.ow-more .pick:hover { background: var(--bg-subtle); }
+
+.ow-body { padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+.ow.edit .ow-body { padding-top: 20px; }
+.ow-entry, .ow-exits { display: flex; gap: 20px; }
+.ofield { width: 209px; display: flex; flex-direction: column; gap: 8px; }
+.olabel { height: 18px; display: flex; align-items: center; justify-content: space-between; }
+.olink { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--brand); }
+.olink:hover { text-decoration: underline; text-underline-offset: 2px; }
+.olink[disabled] { color: var(--text-3); pointer-events: none; }
+.olink .ic { width: 12px; height: 12px; }
+.amberc { color: var(--amber-text); }
+
+.oin { height: 36px; display: flex; align-items: center; gap: 10px; padding: 0 10px 0 12px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-input); cursor: text; transition: box-shadow var(--t-fast); }
+.oin:hover { box-shadow: inset 0 0 0 1px var(--text-2); }
+.oin.focus, .oin:focus-within { box-shadow: inset 0 0 0 1.5px var(--brand); }
+.oin.err, .oin.err:focus-within { box-shadow: inset 0 0 0 1.5px var(--down); }
+.oin.locked, .oin.ro { background: var(--bg-subtle); box-shadow: inset 0 0 0 1px var(--line); cursor: default; }
+.oin.locked .oin-v { color: var(--text-2); }
+.ow-entry .oin { padding: 0 6px 0 10px; gap: 8px; }
+.oin-v { flex: 1 1 auto; min-width: 0; height: 34px; border: 0; background: transparent; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text); }
+.oin-v::placeholder { color: var(--text-3); font-weight: 400; }
+.oin-v[readonly] { cursor: default; }
+.odiv { width: 1px; height: 20px; background: var(--line); flex: none; }
+.opct { display: inline-flex; align-items: center; gap: 2px; width: 52px; justify-content: flex-end; }
+.opct-v { width: 36px; border: 0; background: transparent; text-align: right; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text); }
+.opct .t3 { font-size: 14px; }
+.ostep { display: flex; flex-direction: column; width: 14px; color: var(--text-3); }
+.ostep button { height: 14px; display: flex; align-items: center; justify-content: center; color: var(--text-3); }
+.ostep button:hover { color: var(--text); }
+
+.oopts { display: flex; align-items: center; gap: 1px; height: 22px; white-space: nowrap; }
+.opre { margin-right: 1px; }
+.oopt { height: 22px; padding: 3px 5px; border-radius: 4px; font-size: 12px; line-height: 16px; color: var(--text-2); transition: background-color var(--t-fast), color var(--t-fast); }
+.oopt:hover { background: var(--bg-subtle); color: var(--text); }
+.oopt.on { background: var(--brand-tint); color: var(--brand); font-weight: 500; }
+.oopt[disabled] { color: #b5b8bb; pointer-events: auto; cursor: not-allowed; }
+.oopt[disabled]:hover { background: transparent; }
+
+.ow-foot { padding: 14px 20px 20px; border-top: 1px solid var(--line-soft); display: flex; flex-direction: column; gap: 12px; }
+.ow-foot > .row { height: 16px; }
+.ow-cta { width: 100%; height: 36px; }
+.ow-cta .kbd { margin-left: 0; }
+.ow-cta.btn-buy[disabled], .ow-cta.btn-sell[disabled], .ow-cta.btn-primary[disabled] { opacity: 1; background: var(--bg-muted); color: var(--text-3); }
+.ow-cta.placing { opacity: 0.85; }
+.spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; animation: spin 700ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* depth card (03a) */
+.depthcard { position: fixed; z-index: 55; width: 288px; padding: 16px; display: flex; flex-direction: column; gap: 16px; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--sh-window), 0 12px 32px -4px rgba(16,24,40,0.10); animation: ow-in 160ms var(--ease); }
+.depthcard > .row:first-child { height: 28px; }
+.dl { display: flex; flex-direction: column; }
+.dl-row { display: grid; grid-template-columns: 64px 50px 20px 64px 56px; height: 28px; align-items: center; font-size: 12px; line-height: 16px; }
+.dl-row.head { height: 24px; padding-bottom: 8px; color: var(--text-3); }
+.dl-row .r { text-align: right; }
+.dl-row button { text-align: left; font-size: 12px; line-height: 16px; border-radius: 4px; margin-left: -4px; padding-left: 4px; }
+.dl-row button:hover { background: var(--bg-subtle); }
+.dl-row.tot { border-top: 1px solid var(--line-soft); height: 27px; padding-top: 10px; align-items: start; }
+.dratio { display: flex; flex-direction: column; gap: 8px; }
+.dbar { display: flex; gap: 2px; height: 4px; }
+.dbar i { display: block; height: 4px; border-radius: 2px; }
+.dbar .b { background: var(--up); }
+.dbar .a { flex: 1; background: var(--down); }
+.oin input:focus-visible, .sbox input:focus-visible, .opct-v:focus-visible, .rin input:focus-visible { outline: none; }
