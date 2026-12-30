@@ -252,6 +252,59 @@ async function fixes() {
   ok('Browser Back returns to the previous app page', S.route.page === 'stock', S.route.page);
 }
 
+// The four order bugs from the 30 Dec live review
+async function bugs() {
+  const eng = await import('../js/engine.js');
+  const { set } = await import('../js/store.js');
+  // 1 · A GTT set below the price waits for the dip
+  applyScene('analyse', { freeze: false }); S.clock.speed = 1;
+  await wait(400);
+  const ltp = S.quotes.RELIANCE.ltp, trig = Math.round(ltp * 0.99 * 10) / 10;
+  const gid = eng.createGTT({ sym: 'RELIANCE', side: 'BUY', exch: 'NSE', product: 'CNC', qty: 10, trigger: trig, sl: Math.round(trig * 0.99 * 10) / 10, target: Math.round(trig * 1.02 * 10) / 10, risk: 124 });
+  await wait(2500);
+  const g = S.gtts.find((x) => x.id === gid);
+  ok('GTT set below the price waits for the dip (nothing bought)', !!g && g.status === 'active' && g.dir === -1 && !relPos(), `${g && g.status} · dir ${g && g.dir} · ${relPos() ? 'BOUGHT' : 'flat'}`);
+  eng.cancelGTT(gid);
+  await wait(300);
+  // 2 · Two quick clicks on the TP tag's × cancel the TP only (the chart rescales; the position's × must not catch the 2nd click)
+  applyScene('execute'); S.clock.speed = 1;
+  await until(() => document.querySelectorAll('.ctag-x').length >= 3, 4000);
+  const p = S.positions.find((x) => x.id === 'p-rel');
+  const tpX = [...document.querySelectorAll('.ctag-x')].find((x) => /TP/.test((x.closest('.ctag') || {}).textContent || ''));
+  const bb = tpX.getBoundingClientRect(), cx = bb.left + bb.width / 2, cy = bb.top + bb.height / 2;
+  tpX.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: cx, clientY: cy }));
+  await wait(150);
+  const under = document.elementFromPoint(cx, cy);
+  if (under) under.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: cx, clientY: cy }));
+  await wait(500);
+  ok('Double-click on the TP × cancels only the TP; the position stays open', p.openQty === 130 && !p.target, `open ${p.openQty} · TP ${p.target ? 'on' : 'off'} · 2nd click hit: ${((under && under.closest('.ctag') && under.closest('.ctag').textContent) || (under && under.tagName) || 'nothing').slice(0, 24)}`);
+  await wait(900);
+  // 3 · Market closed: the order waits as an AMO and goes at the open
+  applyScene('plan'); S.clock.speed = 1;
+  S.market.status = 'closed';
+  await until(() => S.ow && /^Place AMO/.test((($('.ow .ow-cta') || {}).textContent || '').trim()), 4000);
+  $('.ow-cta').click();
+  await wait(2000);
+  const amo = S.orders.find((o) => o.amo && o.status === 'pending');
+  ok('Market closed: the order waits as an AMO, nothing fills', !!amo && !relPos() && S.toasts.some((t) => /^AMO placed/.test(t.title)), `${amo ? 'AMO pending' : 'no AMO'} · ${relPos() ? 'FILLED' : 'flat'}`);
+  S.market.status = 'open';
+  await until(() => relPos(), 6000);
+  ok('When the market opens, the AMO goes and fills', !!relPos() && !!amo && amo.status === 'executed', relPos() ? `${relPos().openQty} @ ${relPos().avg}` : 'not filled');
+  await wait(1500);
+  // 4 · MTF blocks the margin the window showed (value ÷ 4.43), not the full value
+  applyScene('plan'); S.clock.speed = 1;
+  await until(freshCTA, 4000);
+  set((st) => { st.ow.product = 'MTF'; if (st.ow.riskPick) st.ow.qty = null; });
+  await until(() => S.ow && S.ow.product === 'MTF' && /^Buy/.test((($('.ow .ow-cta') || {}).textContent || '').trim()), 3000);
+  const rr = resolve(S.ow), before = eng.marginUsed();
+  $('.ow-cta').click();
+  await until(() => relPos(), 5000); await wait(1200);
+  const added = eng.marginUsed() - before;
+  ok('MTF blocks the margin the window showed, not the full value', Math.abs(added - rr.margin) <= 2 && rr.margin < rr.value * 0.5, `window ₹${rr.margin} · blocked ₹${Math.round(added)} · value ₹${Math.round(rr.value)}`);
+  await wait(800);
+  applyScene('analyse'); await wait(300); // leave a neutral screen: the next test must not click this chart's tags
+}
+
 export async function run(which) {
   window.addEventListener('error', (e) => { out.push(`PAGE ERROR ${e.message} @ ${(e.filename || '').split('/').pop()}:${e.lineno}:${e.colno}`); show(); });
   window.addEventListener('unhandledrejection', (e) => { out.push(`PAGE REJECTION ${e.reason && e.reason.stack ? e.reason.stack.split('\n').slice(0, 3).join(' | ') : e.reason}`); show(); });
@@ -259,6 +312,7 @@ export async function run(which) {
   console.error = (...a) => { out.push('CONSOLE ERROR ' + a.map((x) => (x && x.stack ? x.stack.split('\n').slice(0, 4).join(' | ') : String(x))).join(' ')); show(); ce(...a); };
   try {
     if (which === '1' || which === 'fixes') await fixes();
+    if (which === '1' || which === 'bugs') await bugs();
     if (which === '1' || which === 'tags') await tags();
     if (which === '1' || which === 'toggle') await toggle();
     if (which === '1' || which === 'gtt') await gtt();

@@ -6,6 +6,9 @@ import { html, Icon, Kbd, tipOn, tipOff, openMenu } from './ui.js';
 import { num, snum, spct, sinr, inr, roundTo, cx } from './format.js';
 import { resolve, setPlanLine } from './orderwindow.js';
 import { position, worstCase, slOutcome, modifySL, modifyTarget, exitPosition, toast, dismiss, cancelTarget, cancelSL, cancelGTT, activeGTT } from './engine.js';
+// After a tag's × acts, the chart rescales and another tag (e.g. the position's “exit at market” ×) can slide into the same spot:
+// for 0.8 s, ignore a × click at the spot of the last one. A deliberate click on a different tag still works.
+let lastClose = null, lastCloseTimer = 0;
 import { T } from './data.js';
 
 const W = 1048, PLOT_W = 982;
@@ -231,7 +234,7 @@ export function ChartCard({ sym }) {
       ${label ? html`<text x="6" y="12.5" class="ctag-t b" fill=${color}>${label}</text>` : null}
       ${val ? html`<text x=${6 + lw + (label ? 4 : 0)} y="12.5" class="ctag-t" fill=${opts.valColor || color}>${val}</text>` : null}
       ${qs ? html`<rect x=${bodyW} y="1" width=${qw} height="16" fill=${color} /><text x=${bodyW + 6} y="12.5" class="ctag-t" fill="#fff">${qs}</text>` : null}
-      ${opts.onClose ? html`<g class="ctag-x" onPointerDown=${stop} onClick=${(e) => { stop(e); opts.onClose(); }} onMouseEnter=${tipOn(opts.closeTip || 'Cancel')} onMouseLeave=${tipOff}>
+      ${opts.onClose ? html`<g class="ctag-x" onPointerDown=${stop} onClick=${(e) => { stop(e); const rc = e.currentTarget.getBoundingClientRect(), cx = rc.left + rc.width / 2, cy = rc.top + rc.height / 2; if (lastClose && Math.abs(cx - lastClose.x) < 12 && Math.abs(cy - lastClose.y) < 12) return; lastClose = { x: cx, y: cy }; clearTimeout(lastCloseTimer); lastCloseTimer = setTimeout(() => { lastClose = null; }, 800); opts.onClose(); }} onMouseEnter=${tipOn(opts.closeTip || 'Cancel')} onMouseLeave=${tipOff}>
         <rect x=${bodyW + qw} y="1" width=${cw - 1} height="16" rx="3" fill="#fff" />
         <rect x=${bodyW + qw} y="1" width="1" height="16" fill=${color} />
         <path d=${`M${bodyW + qw + 5.5} 6.5 l5 5 M${bodyW + qw + 10.5} 6.5 l-5 5`} stroke=${color} stroke-width="1.4" stroke-linecap="round" />

@@ -91,9 +91,11 @@ export function lossUsedPct(wc = worstCase()) {
   const loss = Math.max(0, -wc.v, -dayPnl());
   return Math.min(100, Math.round((loss / S.rules.dailyLimit) * 100));
 }
-export const marginOf = (p) => (p.openQty === 0 ? 0 : (p.avg * p.openQty) / (p.product === 'MIS' ? (S.quotes[p.sym].mis || 5) : 1));
+const levOf = (sym, product) => (product === 'MIS' ? (S.quotes[sym].mis || 5) : product === 'MTF' ? (S.quotes[sym].mtf || 1) : 1);
+export const prodName = (p) => (p === 'MIS' ? 'Intraday' : p === 'MTF' ? 'MTF' : 'Delivery');
+export const marginOf = (p) => (p.openQty === 0 ? 0 : (p.avg * p.openQty) / levOf(p.sym, p.product));
 export const marginUsed = () => openPositions().reduce((a, p) => a + marginOf(p), 0) + pendingMargin();
-const pendingMargin = () => S.orders.filter((o) => o.status === 'pending').reduce((a, o) => a + (o.price * (o.qty - (o.filled || 0))) / (o.product === 'MIS' ? 5 : 1), 0);
+const pendingMargin = () => S.orders.filter((o) => o.status === 'pending').reduce((a, o) => a + (o.price * (o.qty - (o.filled || 0))) / levOf(o.sym, o.product), 0);
 export const fundsAvailable = () => S.funds.total + S.funds.added - marginUsed() + Math.min(0, realised());
 export const marginUsedPct = () => Math.round((marginUsed() / (S.funds.total + S.funds.added)) * 100);
 export const limitHit = () => dayPnl() <= -S.rules.dailyLimit;
@@ -155,13 +157,25 @@ export function placeOrder(plan) {
     log('alert', `Order rejected · ${plan.sym}`, 'Margin blocked by an open order · nothing was bought', 'down');
     return;
   }
+  if (S.market.status === 'closed' && !plan.fromGTT) {
+    // AMO: queued for the open. Nothing is bought now; the margin is blocked like any pending order.
+    const id = nextId('o'), atid = nextId('t'), sw = plan.side === 'BUY' ? 'Buy' : 'Sell';
+    const price = plan.priceMode === 'limit' ? plan.limit : (plan.side === 'BUY' ? q.ask : q.bid);
+    S.orders.unshift({ id, sym: plan.sym, side: plan.side, qty: plan.qty, filled: 0, price, product: plan.product, status: 'pending', amo: true, plan, t: now });
+    if (fromWindow) set((s) => { s.ow = null; });
+    log('clock', `AMO placed · ${sw} ${plan.qty} ${plan.sym}`, `${plan.priceMode === 'limit' ? 'Limit ₹' + num(plan.limit) : 'Market'} · ${prodName(plan.product)} · goes to NSE at 9:15 AM on Monday`);
+    toast({ id: atid, type: 'info', title: `AMO placed · ${sw} ${plan.qty} ${plan.sym}`, text: `It goes to NSE when the market opens, 9:15 AM on Monday. Nothing is bought now${plan.sl ? '; SL and Target go in the moment it fills' : ''}.`, ms: 10000,
+      actions: [{ label: 'Cancel AMO', run: () => cancelOrder(id, atid) }] });
+    emit();
+    return;
+  }
   const isLimit = plan.priceMode === 'limit';
   const marketable = !isLimit || (plan.side === 'BUY' ? plan.limit >= q.ask : plan.limit <= q.bid);
   const tid = nextId('t');
   const sideWord = plan.side === 'BUY' ? 'Buy' : 'Sell';
   // close window
   if (fromWindow) set((s) => { s.ow = null; });
-  toast({ id: tid, type: 'info', title: `${sideWord} ${plan.qty} ${plan.sym} · sent to NSE`, text: `${hms(now)}.4 · ${isLimit ? 'Limit ₹' + num(plan.limit) : 'Market'} · ${plan.product === 'MIS' ? 'Intraday' : 'Delivery'}. SL and Target go next.`, ms: 0, actions: [] });
+  toast({ id: tid, type: 'info', title: `${sideWord} ${plan.qty} ${plan.sym} · sent to NSE`, text: `${hms(now)}.4 · ${isLimit ? 'Limit ₹' + num(plan.limit) : 'Market'} · ${prodName(plan.product)}. SL and Target go next.`, ms: 0, actions: [] });
 
   if (!marketable) {
     // resting limit order
@@ -170,7 +184,7 @@ export function placeOrder(plan) {
     setTimeout(() => {
       toast({ id: tid, type: 'info', title: `${sideWord} ${plan.qty} ${plan.sym} at ₹${num(plan.limit)} · Pending`, text: 'Waiting at your limit. SL and Target go in the moment it fills.', ms: 0,
         actions: [{ label: 'Cancel Order', run: () => cancelOrder(id, tid) }, { label: 'Modify', run: () => window.__openModify?.(id) }] });
-      log('clock', `Placed ${sideWord.toLowerCase()} ${plan.qty} ${plan.sym} at ₹${num(plan.limit)}`, `Limit · ${plan.product === 'MIS' ? 'Intraday' : 'Delivery'} · pending`);
+      log('clock', `Placed ${sideWord.toLowerCase()} ${plan.qty} ${plan.sym} at ₹${num(plan.limit)}`, `Limit · ${prodName(plan.product)} · pending`);
       emit();
     }, PLACE_MS.send);
     return;
@@ -179,7 +193,7 @@ export function placeOrder(plan) {
     // The order sits at NSE unconfirmed: it is a real pending order (margin blocked, shown in Today's Activity) until it fills or is cancelled.
     const oid = nextId('o');
     S.orders.unshift({ id: oid, sym: plan.sym, side: plan.side, qty: plan.qty, filled: 0, price: plan.entry, product: plan.product, status: 'pending', waiting: true, plan, t: now });
-    log('clock', `Sent ${plan.qty} ${plan.sym} to NSE · waiting`, `Market · ${plan.product === 'MIS' ? 'Intraday' : 'Delivery'} · no confirmation after 6 s · not sent again`, 'flat', now);
+    log('clock', `Sent ${plan.qty} ${plan.sym} to NSE · waiting`, `Market · ${prodName(plan.product)} · no confirmation after 6 s · not sent again`, 'flat', now);
     const timers = [];
     const cancel = () => {
       const o = S.orders.find((x) => x.id === oid);
@@ -241,7 +255,7 @@ function finishFill(plan, tid) {
   const above = roundTo(price - q.ltp, 2);
   log(plan.side === 'BUY' ? 'arrow-up-right' : 'arrow-down-right', `${plan.side === 'BUY' ? 'Bought' : 'Sold'} ${plan.qty} ${plan.sym} at ₹${num(price)}`,
     closed ? `Closed ${closed.qty} of your ${closed.held} · ${sinr(closed.pnl)}${p ? ` · ${p.openQty} ${plan.side === 'BUY' ? 'long' : 'short'} open` : closed.left ? ` · ${closed.left} still open` : ''}`
-      : `${plan.priceMode === 'limit' ? 'Limit' : 'Market'} · ${plan.product === 'MIS' ? 'Intraday' : 'Delivery'}${plan.priceMode !== 'limit' ? ` · ₹${num(Math.abs(above))} ${above >= 0 ? 'above' : 'below'} LTP` : ''}`, closed ? (closed.pnl >= 0 ? 'up' : 'down') : 'flat', now);
+      : `${plan.priceMode === 'limit' ? 'Limit' : 'Market'} · ${prodName(plan.product)}${plan.priceMode !== 'limit' ? ` · ₹${num(Math.abs(above))} ${above >= 0 ? 'above' : 'below'} LTP` : ''}`, closed ? (closed.pnl >= 0 ? 'up' : 'down') : 'flat', now);
   emit();
   if (!p) {
     // the order only reduced or closed what was open: nothing new to protect
@@ -388,7 +402,8 @@ export function setTrailing(posId, trailSL, trailTgt) {
 /** Create a GTT from the order window: nothing is bought now and no margin is blocked until it triggers. */
 export function createGTT(plan) {
   const id = nextId('g');
-  const g = { ...plan, id, status: 'active', created: S.clock.t };
+  const ltpNow = S.quotes[plan.sym].ltp;
+  const g = { ...plan, id, status: 'active', created: S.clock.t, dir: plan.trigger >= ltpNow ? 1 : -1 };
   S.gtts.unshift(g);
   set((s) => { s.ow = null; });
   const side = plan.side === 'BUY' ? 'Buy' : 'Sell';
@@ -412,10 +427,11 @@ function checkGTTs() {
   for (const g of S.gtts) {
     if (g.status !== 'active') continue;
     const q = S.quotes[g.sym];
-    if (g.side === 'BUY' ? q.ltp >= g.trigger : q.ltp <= g.trigger) {
+    const dir = g.dir || (g.side === 'BUY' ? 1 : -1);
+    if (dir > 0 ? q.ltp >= g.trigger : q.ltp <= g.trigger) {
       g.status = 'triggered'; g.triggeredAt = S.clock.t;
       log('timer', `GTT triggered · ${g.sym}`, `LTP ₹${num(q.ltp)} reached ₹${num(g.trigger)} · ${g.side === 'BUY' ? 'buying' : 'selling'} ${g.qty} at market`);
-      placeOrder({ sym: g.sym, side: g.side, exch: g.exch, product: g.product, qty: g.qty, priceMode: 'market', limit: null, entry: g.trigger, sl: g.sl, target: g.target, risk: g.risk, trailingSL: g.trailingSL, trailingTgt: g.trailingTgt });
+      placeOrder({ sym: g.sym, side: g.side, exch: g.exch, product: g.product, qty: g.qty, priceMode: 'market', limit: null, entry: g.trigger, sl: g.sl, target: g.target, risk: g.risk, trailingSL: g.trailingSL, trailingTgt: g.trailingTgt, fromGTT: true });
     }
   }
 }
@@ -652,6 +668,13 @@ function checkTriggers() {
 function checkPending() {
   for (const o of S.orders) {
     if (o.status !== 'pending' || o.waiting) continue; // a market order waiting on NSE fills on its own timer, not at a price
+    if (o.amo) {
+      if (S.market.status === 'closed') continue; // waits for the open
+      o.amo = false; o.status = 'executed';
+      log('clock', `AMO sent at the open · ${o.sym}`, `${o.side === 'BUY' ? 'Buy' : 'Sell'} ${o.qty} at market`);
+      finishFill({ ...o.plan, priceMode: 'market', limit: null }, nextId('t'));
+      continue;
+    }
     const q = S.quotes[o.sym];
     if (o.side === 'BUY' ? q.ask <= o.price : q.bid >= o.price) {
       o.status = 'executed';
