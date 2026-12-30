@@ -317,7 +317,7 @@ export function ChartCard({ sym }) {
           })}
           ${showEma ? html`<path d=${pathOf('ema')} fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-linejoin="round" />` : null}
           ${showVwap ? html`<path d=${pathOf('vwap')} fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-linejoin="round" />` : null}
-          ${q.pdh && tf === '5m' ? html`<g transform=${`translate(${(L ? 420 : 626)},${(G.y(q.pdh) - 15).toFixed(1)})`}><rect width="92" height="14" rx="4" fill="#fff" /><text x="4" y="10.5" class="cmark t">Prev high ${num(q.pdh)}</text></g>` : null}
+          ${q.pdh && tf === '5m' ? html`<g class="pdh-lbl" transform=${`translate(${(L ? 420 : 626)},${(G.y(q.pdh) - 15).toFixed(1)})`}><rect width="92" height="14" rx="4" fill="#fff" /><text x="4" y="10.5" class="cmark t">Prev high ${num(q.pdh)}</text></g>` : null}
           ${q.pdl && tf === '5m' && !L ? html`<g transform=${`translate(890,${(G.y(q.pdl) - 15).toFixed(1)})`}><rect width="86" height="14" rx="4" fill="#fff" /><text x="4" y="10.5" class="cmark t">Prev low ${num(q.pdl)}</text></g>` : null}
           ${breakoutI >= 0 && !L ? html`<g transform=${`translate(${(G.x(breakoutI) - 59.5).toFixed(1)},${(G.y(G.vis[breakoutI].h) - 22).toFixed(1)})`}><rect width="146" height="16" rx="4" fill="#088650" /><text x="6" y="11.5" class="cmark" fill="#fff">Broke prev day high · 2.4× vol</text></g>` : null}
           <line x1="0" x2=${PLOT_W} y1=${ltpY.toFixed(1)} y2=${ltpY.toFixed(1)} stroke="#088650" stroke-dasharray="2 3" />

@@ -260,3 +260,5 @@
 /* narrow windows: the compact row keeps price, change and the risk numbers; the leverage tag is in the main header */
 @media (max-width: 1399px) { .sp-cident .tag { display: none; } }
 .sp-tab { cursor: default; } .sp-tab:not(.sel):hover { background: transparent; } .sp-tab.sel:hover { background: var(--brand-tint); }
+/* Order window at its default spot: hide the two labels its right edge would cut in half */
+.ow-default .sp-rk.ll .sp-fx.v, .ow-default .pdh-lbl { visibility: hidden; }

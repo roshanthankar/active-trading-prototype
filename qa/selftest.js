@@ -104,7 +104,7 @@ async function tags() {
 
 async function toggle() {
   applyScene('plan');
-  await until(() => S.ow);
+  await until(() => S.ow && $('.ow .ow-cta'));
   btn('GTT', $('.ow')).click();
   await until(() => S.ow.orderType === 'GTT');
   let r = resolve(S.ow);

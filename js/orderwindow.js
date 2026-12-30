@@ -334,6 +334,9 @@ export function OrderWindow() {
   // a tooltip shown from inside the window (e.g. "Market depth") never gets its mouseleave once the window closes: clear it
   const wasOpen = useRef(false);
   useEffect(() => { if (!S.ow && wasOpen.current && S.ui.tip) set((s) => { s.ui.tip = null; }); wasOpen.current = !!S.ow; });
+  // At its default spot the window's right edge would cut "0% of ₹10,000" and the Prev high tag in half (as in Figma, hide them there)
+  const atDefault = !!(ow && ow.page === 'stock' && ow.pos && Math.round(ow.pos.x) === DEFAULT_POS.stock.x && Math.round(ow.pos.y) === DEFAULT_POS.stock.y);
+  try { document.documentElement.classList.toggle('ow-default', atDefault); } catch (e) {}
   if (!ow) return null;
   const r = resolve(ow);
   const q = r.q;
